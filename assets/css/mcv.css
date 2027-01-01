@@ -201,3 +201,26 @@
     display: block;
 }
 
+.mcv-cvitem a { overflow-wrap: anywhere; }
+
+@media screen and (max-width: 600px) {
+    section > div:not(.section) { margin-inline: auto; }
+    .mcv-cventry > span:nth-child(2) {
+        margin-right: 0;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+    .mcv-cventry > span:first-child { overflow-wrap: anywhere; }
+    .mcv-cvitem > span:first-child,
+    .item > span:first-child {
+        width: 7rem;
+        margin: 0;
+    }
+    .mcv-cvitem > span:last-child,
+    .item > span:last-child {
+        margin-left: 7.75rem;
+        width: auto;
+        overflow-wrap: anywhere;
+    }
+    .item { width: 100%; }
+}

@@ -3,8 +3,13 @@
 
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow, noimageindex, nosnippet">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <link rel="stylesheet" href="assets/css/copy.css">
+    <script defer src="assets/js/copy.js"></script>
+    <script defer src="assets/js/main.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/css/main.css" />
     <link rel="stylesheet" href="assets/css/mcv.css" />
     <title>Pierre Joyet</title>
@@ -19,7 +24,7 @@
     </header>
     <section class="intro">
         <div class="photo">
-            <img src="assets/imgs/pierre.jpg" alt="Photo de profil">
+            <img src="assets/imgs/portrait.png" draggable="false" alt="Photo de profil">
         </div>
         <div class="description">
             <p>
@@ -27,7 +32,7 @@
                 Université ex UPMC) mention Systèmes Avancés et Robotique où j'ai acquis diverses expériences allant de
                 la conception au développement de code, me permettant d'acquérir diverses compétences dans le domaine de
                 la robotique.
-                <span id="dots">... </span><button onclick="showmore()" id="myBtn">Lire plus</button><br>
+                <span id="dots">... </span><button id="myBtn" type="button" aria-controls="more" aria-expanded="false" data-less="Lire moins">Lire plus</button><br>
                 <span id="more">Je souhaite être l'un des acteurs de la modernisation de la robotique, que ce soit au
                     sein du département recherche et développement d'une petite ou grande entreprise, ou en tant que
                     chercheur dans un institut de recherche.<br>Travaillant en équipe ou seul, mon intérêt et ma
@@ -36,7 +41,6 @@
                     n'ai pas peur de m'auto-former ou de suivre des formations pour accroître mes connaissances et mes
                     capacités.</span>
             </p>
-            <a href="https://pjoyet.github.io/CV/CV_JOYET.pdf" download>Télécharger mon CV (en)</a>
         </div>
     </section>
     <section class="contact">
@@ -47,18 +51,12 @@
                 <span>JOYET Pierre</span>
             </span>
             <span class="mcv-cvitem">
-                <span>Age :</span>
-                <span>
-                    <div id="age"></div>
-                </span>
+                <span>Âge :</span>
+                <span><time id="birthdate" datetime="1996-05-16">16 mai 1996</time></span>
             </span>
             <span class="mcv-cvitem">
                 <span>LinkedIn :</span>
                 <span><a href="https://www.linkedin.com/in/pierre-joyet">www.linkedin.com/in/pierre-joyet</a> </span>
-            </span>
-            <span class="mcv-cvitem">
-                <span>Email :</span>
-                <span><a href="href=mailto:pierre.joyet@pm.me">pierre.joyet@pm.me</a></span>
             </span>
         </div>
     </section>
@@ -87,7 +85,6 @@
                     <span><span class="mcv-emph">Centre Clermont Auvergne-Rhône-Alpes</span></span>
                     <span>Cette mission avait pour objectif l'étude de deux approches de couplage d'un bras robot
                         manipulateur avec une base mobile à roue.
-                        <!-- <br><button onclick="on_overlay('overlay1')" id="myBtn2">En savoir plus</button> -->
                     </span>
                 </span>
             </span>
@@ -103,7 +100,6 @@
                         recherche <a href="https://www6.clermont.inrae.fr/tscf">TSCF</a>. Le but de ce stage était
                         l'étude d'une commande de contrôle couplant un bras robot manipulateur avec une base mobile à
                         roue.
-                        <!-- <br><button onclick="on_overlay('overlay2')" id="myBtn2">En savoir plus</button> -->
                     </span>
                 </span>
             </span>
@@ -118,7 +114,6 @@
                             href="https://www6.versailles-grignon.inrae.fr/gmpa">GMPA</a>. Le but de ce stage était la
                         mise au point d'un appareillage de suivi d'échantillons dans une cuve de cuisson, par
                         spectrométrie dans le proche infrarouge et le visible.
-                        <!-- <br><button onclick="on_overlay('overlay3')" id="myBtn2">En savoir plus</button> -->
                     </span>
                 </span>
             </span>
@@ -180,68 +175,11 @@
             </span>
         </div>
     </section>
-    <div class="overlay" id="overlay1">
-        <div class="text-overlay">
-            <object data="html/overlay1.html"></object>
-        </div>
-        <div class="hide-button" onclick="off_overlay('overlay1')">Fermer</div>
-    </div>
-    <div class="overlay" id="overlay2">
-        <div class="text-overlay">
-            <object data="html/overlay2.html"></object>
-        </div>
-        <div class="hide-button" onclick="off_overlay('overlay2')">Fermer</div>
-    </div>
-    <div class="overlay" id="overlay3">
-        <div class="text-overlay">
-            <object data="html/overlay3.html"></object>
-        </div>
-        <div class="hide-button" onclick="off_overlay('overlay3')">Fermer</div>
-    </div>
+    <footer>
+        <details>
+            <summary>Confidentialité</summary>
+            <p>Ce CV ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. GitHub Pages héberge ce site et reçoit votre adresse IP lors de la consultation. Les liens externes, dont LinkedIn, mènent à des sites qui appliquent leurs propres règles de confidentialité.</p>
+        </details>
+    </footer>
 </body>
-
-
-<script>
-    function calculateAge() {
-        const birthday = new Date(1996, 4, 16);
-        const now = new Date();
-        const diff = Math.abs(now - birthday);
-        const age = Math.floor(diff / (1000 * 60 * 60 * 24 * 365));
-        document.getElementById('age').innerHTML = age + " ans (16 mai 1996)";
-        return age
-    }
-
-    window.onload = function () {
-        calculateAge();
-    };
-
-
-    function showmore() {
-        var dots = document.getElementById("dots");
-        var moreText = document.getElementById("more");
-        var btnText = document.getElementById("myBtn");
-        
-
-        if (dots.style.display === "none") {
-            dots.style.display = "inline";
-            btnText.innerHTML = "Lire plus";
-            moreText.style.display = "none";
-        } else {
-            dots.style.display = "none";
-            btnText.innerHTML = "Lire moins";
-            moreText.style.display = "inline";
-        }
-    }
-
-    function on_overlay(name) {
-        document.getElementById(name).style.display = "block";
-    }
-
-
-    function off_overlay(name) {
-        document.getElementById(name).style.display = "none";
-    }
-
-</script>
-
 </html>

@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /assets/imgs/portrait.png
+Disallow: /assets/imgs/pierre.jpg

@@ -1,0 +1,6 @@
+.vs/
+.env
+.env.*
+
+/.private/
+/assets/imgs/pierre.jpg
